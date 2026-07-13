@@ -1,5 +1,3 @@
-# smart-environment-controller
-An embedded IoT firmware project built on the Nordic nRF52832 using Zephyr RTOS. The system combines PIR-based occupancy detection, ambient light sensing (VCNL4040), temperature and humidity monitoring (SHT40), OLED display output, and relay-controlled automation to provide intelligent lighting and climate control.
 # Smart Environment Controller
 
 A Zephyr RTOS-based embedded IoT project built on the Nordic nRF52832 Development Kit that automates room lighting and fan control using occupancy, ambient light, temperature, and humidity sensing.
