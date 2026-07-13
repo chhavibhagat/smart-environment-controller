@@ -1,0 +1,81 @@
+&pinctrl {
+    i2c0_default: i2c0_default {
+        group1 {
+            psels = <NRF_PSEL(TWIM_SDA, 0, 26)>,
+                    <NRF_PSEL(TWIM_SCL, 0, 27)>;
+        };
+    };
+
+    i2c0_sleep: i2c0_sleep {
+        group1 {
+            psels = <NRF_PSEL(TWIM_SDA, 0, 26)>,
+                    <NRF_PSEL(TWIM_SCL, 0, 27)>;
+            low-power-enable;
+        };
+    };
+};
+
+&i2c0 {
+    status = "okay";
+    compatible = "nordic,nrf-twim";
+
+    pinctrl-0 = <&i2c0_default>;
+    pinctrl-1 = <&i2c0_sleep>;
+    pinctrl-names = "default", "sleep";
+
+    clock-frequency = <I2C_BITRATE_STANDARD>;
+    zephyr,concat-buf-size = <2048>;
+
+    oled: display@3c {
+        compatible = "sinowealth,sh1106";
+        reg = <0x3c>;
+        width = <128>;
+        height = <64>;
+        segment-offset = <0>;
+        page-offset = <0>;
+        display-offset = <0>;
+        multiplex-ratio = <63>;
+        segment-remap;
+        com-invdir;
+        prechargep = <0x22>;
+    };
+
+    sht4x: sht4x@44 {
+        compatible = "sensirion,sht4x";
+        reg = <0x44>;
+        repeatability = <2>;
+    };
+
+    vcnl4040: vcnl4040@60 {
+        compatible = "vishay,vcnl4040";
+        reg = <0x60>;
+        led-current = <200>;
+        led-duty-cycle = <320>;
+    };
+};
+ / {
+    aliases {
+        pir0 = &pir0;
+        relay0 = &relay0;
+
+    };
+
+    pir0: pir_sensor {
+        compatible = "gpio-keys";
+
+        motion: motion {
+            gpios = <&gpio0 11 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
+            label = "PIR Motion";
+        };
+    };
+
+    relay0: relay_output {
+    compatible = "gpio-leds";
+
+    relay {
+    gpios = <&gpio0 30 GPIO_ACTIVE_HIGH>;
+    label = "Relay";
+};
+
+};
+};
